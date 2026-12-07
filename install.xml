@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE install SYSTEM "../../../lib/pkp/dtd/install.dtd">
+
+<!--
+  * plugins/generic/authorRequirements/install.xml
+  *
+  * Copyright (c) 2026 Simon Fraser University
+  * Copyright (c) 2026 John Willinsky
+  * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
+  *
+  * Installation descriptor file.
+  -->
+<install>
+    <migration class="APP\plugins\generic\authorRequirements\classes\migration\AuthorRequirementsSchemaMigration" />
+</install>

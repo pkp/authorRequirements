@@ -71,7 +71,6 @@ class AuthorRequirementsPlugin extends GenericPlugin
                 Hook::add('Schema::get::author', [$this, 'modifyAuthorSchema']);
 
                 // Legacy forms (for Quick Submit plugin)
-                Hook::add('TemplateResource::getFilename', [$this, '_overridePluginTemplates']);
                 Hook::add('TemplateManager::fetch', [$this, 'overrideFormDisplay']);
                 Hook::add('TemplateManager::fetch', [$this, 'overrideFormCreation']);
                 Hook::add('Common::UserDetails::AdditionalItems', [$this, 'addAuthorFormEmail']);
@@ -206,25 +205,27 @@ class AuthorRequirementsPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
 
-        $templateMgr->assign('emailNotRequired', true);
+        $templateMgr->assign([
+            'disableEmailSection' => true,
+            'authorRequirementsEmailOptional' => true,
+        ]);
 
         return Hook::CONTINUE;
     }
 
     /**
-     * Add the email section to the author form.
+     * Add an optional email field to the author form.
      *
-     * The plugin's copy of the author form disables the email section of
-     * common/userDetails.tpl and sets authorRequirementsEmailSection, so that this
-     * adds an optional email field to the author form only, not to the other forms
-     * that use common/userDetails.tpl.
+     * overrideFormDisplay() hides the required email field of common/userDetails.tpl
+     * in the author form and sets authorRequirementsEmailOptional, so this replaces
+     * it in the author form only, not in the other forms that use that template.
      */
     public function addAuthorFormEmail(string $hookName, array $args): bool
     {
         $smarty = $args[1];
         $output = &$args[2];
 
-        if ($smarty->getTemplateVars('authorRequirementsEmailSection')) {
+        if ($smarty->getTemplateVars('authorRequirementsEmailOptional')) {
             $output .= $smarty->fetch($this->getTemplateResource('authorFormEmail.tpl'));
         }
 
