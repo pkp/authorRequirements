@@ -3,8 +3,7 @@
 This plugin allows certain author fields to be made optional.
 
 ## Requirements
-* OJS/OMP 3.4.0, or 3.5.0-4 or later
-* PHP 8.0 or later (8.2 or later for OJS/OMP 3.5.0)
+* OJS/OMP 3.5.0-4 or later
 
 ## Installation
 
